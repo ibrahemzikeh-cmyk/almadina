@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>المدينة</title>
+<meta name="description" content="مدينة كل متابع فيها إلو بيت. اكتب اسمك وشوف وين ساكن."><meta name="theme-color" content="#1f5f99"><link rel="icon" href="data:,"><link rel="stylesheet" href="fonts.css">
+<style>
+:root{--blue:#1f5f99;--milk:#fbf7ec;--ink:#1b2a41;--clay:#b8432d}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#d7ecec;color:var(--ink);font:16px/1.65 Almarai,Tahoma,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+[hidden]{display:none!important}h1,h2,p{margin:0}h1,h2,.num b{font-family:Lalezar,Tahoma;font-weight:400;line-height:1.2}
+.sign{position:fixed;top:calc(14px + env(safe-area-inset-top));right:16px;background:var(--blue);color:var(--milk);border-radius:12px;padding:12px 22px 10px;box-shadow:inset 0 0 0 4px var(--blue),inset 0 0 0 6px var(--milk);pointer-events:none}
+.sign h1{font-size:30px}.sign p{font-size:14px}.sign b{font-size:16px}
+.dock{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));right:16px;width:min(400px,calc(100vw - 32px));display:grid;gap:10px}
+form{display:flex;gap:8px}#find{background:var(--milk);padding:8px;border-radius:14px;box-shadow:0 6px 24px #1b2a4133}
+input{flex:1;min-width:0;border:2px solid #d8cfb8;background:#fff;border-radius:9px;padding:10px 12px;font:16px Almarai,Tahoma;color:var(--ink)}input::placeholder{color:#5c6675}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.btn{border:0;background:var(--blue);color:var(--milk);border-radius:9px;padding:11px 18px;font:800 16px Almarai,Tahoma;cursor:pointer;white-space:nowrap;text-decoration:none;text-align:center}.btn:hover{background:#174b7a}
+.ghost{background:#e8e0cb;color:var(--ink);white-space:normal}.ghost:hover{background:#dbd0b4}
+.link{border:0;background:none;color:var(--blue);font:800 15px Almarai,Tahoma;text-decoration:underline;cursor:pointer;padding:6px}
+#card{position:relative;background:var(--milk);border-radius:14px;padding:16px;display:grid;gap:12px;box-shadow:0 6px 24px #1b2a4133;max-height:52vh;overflow:auto;overflow-wrap:anywhere}
+#card h2{font-size:27px;padding-left:34px}.x{position:absolute;left:6px;top:6px;width:40px;height:40px;border:0;background:none;font-size:26px;color:var(--ink);cursor:pointer}
+.row{display:flex;gap:14px;align-items:center}.num{flex:none;min-width:92px;background:var(--blue);color:var(--milk);border-radius:10px;padding:12px 14px 10px;text-align:center;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 5px var(--milk)}.num b{display:block;font-size:38px;line-height:1}.num span{font-size:13px}
+.info{min-width:0}.now{font-size:17px}.now b{color:var(--clay)}.nb{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}.many{gap:8px}
+</style></head><body><canvas role="img" aria-label="مدينة ثلاثية الأبعاد"></canvas>
+<header class="sign"><h1 id="name">المدينة</h1><p>عدد السكان <b id="pop">0</b></p></header>
+<main class="dock"><section id="card" aria-live="polite" hidden></section><form id="find"><input id="q" aria-label="اسمك أو يوزرك" placeholder="اسمك أو يوزرك عالانستا" maxlength="40" autocomplete="off"><button class="btn">وين بيتي؟</button></form></main>
+<script src="residents.js"></script><script src="city.js"></script></body></html>
